@@ -35,6 +35,6 @@
   place-self: center;
   margin: 0;
   font-family: var(--font-pixel);
-  font-size: clamp(18px, 4.4vw, 30px);
+  font-size: min(7cqw, 10cqh);
   color: var(--c-text-soft);
 }

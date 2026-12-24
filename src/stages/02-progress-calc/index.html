@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>수강률 계산기</title>
+    <style>
+      body {
+        display: grid;
+        place-content: center;
+        gap: 1.2rem;
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+        background: #0a1a52;
+        color: #ffffff;
+        font-family: "Press Start 2P", "DungGeunMo", monospace;
+        text-align: center;
+      }
+      output {
+        font-size: min(13vw, 18vh);
+        line-height: 1.1;
+      }
+      label {
+        display: inline-block;
+        margin: 0.3rem 0.5rem;
+        color: #c3ccff;
+      }
+      input {
+        width: 4.6em;
+        height: 2.5em;
+        border: 0;
+        background: #050a26;
+        color: #ffffff;
+        font: inherit;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <output id="result"></output>
+    <div>
+      <label>완료 <input id="done" type="number" min="0" value="5" /></label>
+      <label>전체 <input id="total" type="number" min="0" value="14" /></label>
+    </div>
+
+    <script type="module">
+      import { start } from "./main.js";
+      start(document);
+    </script>
+  </body>
+</html>

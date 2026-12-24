@@ -76,13 +76,9 @@ describe('DemoScreen', () => {
     expect([...demoIds].sort()).toEqual(['01', '02', '03', '04', '05'])
   })
 
-  it('STAGE 02: 값을 바꾸면 수강률이 바로 바뀐다', async () => {
+  it('STAGE 02: 순수 HTML 결과물을 iframe 으로 띄운다', async () => {
     render(<DemoScreen id="02" />)
-    expect(await screen.findByText('35.7%')).toBeInTheDocument()
-    await userEvent.clear(screen.getByLabelText('전체'))
-    expect(screen.getByText('계산 불가')).toBeInTheDocument()
-    await userEvent.type(screen.getByLabelText('전체'), '10')
-    expect(screen.getByText('50.0%')).toBeInTheDocument()
+    expect(await screen.findByTitle('수강률 계산기')).toHaveAttribute('sandbox', 'allow-same-origin')
   })
 
   it('STAGE 03: 열리자마자 실행 결과가 나온다', async () => {

@@ -1,7 +1,11 @@
+/* --px: 화면 높이 860 기준 1px, 좁은 화면은 너비 420 기준 */
 .room {
+  --px: clamp(0.72px, min(100svh / 860, 100vw / 420), 3px);
   position: relative;
+  display: grid;
+  place-content: center;
   min-height: 100svh;
-  padding: 108px 12px 28px;
+  padding: 8px 0;
   overflow: hidden;
   background: var(--c-room);
 }
@@ -10,8 +14,8 @@
   position: absolute;
   top: 24%;
   left: 9%;
-  width: 58px;
-  height: 58px;
+  width: calc(58 * var(--px));
+  height: calc(58 * var(--px));
   border: 3px solid color-mix(in srgb, var(--c-text) 25%, transparent);
   border-radius: 50%;
   background: radial-gradient(circle at 30% 28%, color-mix(in srgb, var(--c-text) 33%, transparent) 0 12%, transparent 13%);
@@ -20,41 +24,44 @@
 .bubble:nth-of-type(2) {
   top: 68%;
   left: 15%;
-  width: 30px;
-  height: 30px;
+  width: calc(30 * var(--px));
+  height: calc(30 * var(--px));
 }
 
 .bubble:nth-of-type(3) {
   top: 38%;
   left: 87%;
-  width: 40px;
-  height: 40px;
+  width: calc(40 * var(--px));
+  height: calc(40 * var(--px));
 }
 
 .bubble:nth-of-type(4) {
   top: 74%;
   left: 81%;
-  width: 66px;
-  height: 66px;
+  width: calc(66 * var(--px));
+  height: calc(66 * var(--px));
 }
 
 .cabinet {
   position: relative;
-  width: min(780px, 100%);
-  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: min(100vw - 24px, max(92svh, 460px));
+  height: max(74svh, 380px);
+  margin-top: calc(100 * var(--px));
 }
 
 .mascot {
   position: absolute;
-  right: 40px;
+  right: calc(40 * var(--px));
   bottom: 100%;
-  width: 100px;
+  width: calc(100 * var(--px));
   image-rendering: pixelated;
 }
 
 .sign {
-  margin: 0 24px;
-  padding: 16px;
+  margin: 0 calc(24 * var(--px));
+  padding: calc(16 * var(--px));
   border: 4px solid var(--c-cab-edge);
   border-bottom: 0;
   background: var(--c-night);
@@ -64,33 +71,41 @@
 .sign p {
   margin: 0;
   font-family: var(--font-pixel);
-  font-size: 12px;
+  font-size: calc(12 * var(--px));
   color: var(--c-text-soft);
 }
 
 .sign h1 {
-  margin: 6px 0 0;
+  margin: calc(6 * var(--px)) 0 0;
   font-weight: 400;
-  font-size: clamp(20px, 3.4vw, 30px);
+  font-size: calc(30 * var(--px));
   line-height: 1.25;
   color: var(--c-yellow);
   word-break: keep-all;
 }
 
 .body {
-  padding: 24px;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: calc(24 * var(--px));
   border: 4px solid var(--c-cab-edge);
   background: var(--c-cab);
 }
 
 .bezel {
-  padding: 14px;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  padding: calc(14 * var(--px));
   background: var(--c-night);
 }
 
 .screen {
   display: grid;
-  height: clamp(300px, 100svh - 480px, 460px);
+  flex: 1;
+  min-width: 0;
+  container-type: size;
   overflow: auto;
   background: var(--c-screen);
 }
@@ -99,60 +114,56 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 20px 36px 22px;
+  gap: calc(16 * var(--px));
+  padding: calc(20 * var(--px)) calc(36 * var(--px)) calc(22 * var(--px));
   border: 4px solid var(--c-cab-edge);
   border-top: 0;
   background: var(--c-cab-deck);
 }
 
 .list {
+  font-size: calc(17 * var(--px));
   display: flex;
   align-items: center;
-  gap: 14px;
-  min-height: 56px;
+  gap: calc(14 * var(--px));
+  min-height: calc(56 * var(--px));
   color: var(--c-text);
   text-decoration: none;
 }
 
 .list::after {
   content: '';
-  width: 46px;
-  height: 46px;
+  width: calc(46 * var(--px));
+  height: calc(46 * var(--px));
   border-radius: 50%;
   background: var(--c-yellow);
-  box-shadow: 0 6px 0 var(--c-night);
+  box-shadow: 0 calc(6 * var(--px)) 0 var(--c-night);
 }
 
 .list:active::after {
-  transform: translateY(4px);
-  box-shadow: 0 2px 0 var(--c-night);
+  transform: translateY(calc(4 * var(--px)));
+  box-shadow: 0 calc(2 * var(--px)) 0 var(--c-night);
 }
 
 @media (max-width: 620px) {
-  .room {
-    padding-top: 88px;
-  }
-
-  .mascot {
-    right: 24px;
-    width: 80px;
-  }
-
   .sign {
-    margin: 0 12px;
-    padding: 12px;
+    margin: 0 calc(12 * var(--px));
+    padding: calc(12 * var(--px));
+  }
+
+  .sign h1 {
+    font-size: calc(22 * var(--px));
   }
 
   .body {
-    padding: 14px;
+    padding: calc(14 * var(--px));
   }
 
   .bezel {
-    padding: 8px;
+    padding: calc(8 * var(--px));
   }
 
   .deck {
-    padding: 14px 16px 18px;
+    padding: calc(14 * var(--px)) calc(16 * var(--px)) calc(18 * var(--px));
   }
 }

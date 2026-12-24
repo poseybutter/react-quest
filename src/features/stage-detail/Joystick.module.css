@@ -1,16 +1,16 @@
 .stick {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: calc(8 * var(--px));
 }
 
 .arrow {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 48px;
+  width: max(calc(44 * var(--px)), 36px);
+  height: max(calc(48 * var(--px)), 44px);
   color: var(--c-text);
-  font-size: 17px;
+  font-size: calc(17 * var(--px));
   text-decoration: none;
 }
 
@@ -25,24 +25,24 @@
 
 .joy {
   position: relative;
-  width: 60px;
-  height: 72px;
+  width: calc(60 * var(--px));
+  height: calc(72 * var(--px));
 }
 
 .joy::before {
   content: '';
   position: absolute;
-  inset: auto 4px 0;
-  height: 14px;
+  inset: auto calc(4 * var(--px)) 0;
+  height: calc(14 * var(--px));
   background: var(--c-night);
 }
 
 .joy i {
   position: absolute;
-  left: 26px;
-  bottom: 12px;
-  width: 8px;
-  height: 32px;
+  left: calc(26 * var(--px));
+  bottom: calc(12 * var(--px));
+  width: calc(8 * var(--px));
+  height: calc(32 * var(--px));
   background: var(--c-metal);
   transform-origin: 50% 100%;
   transition: transform 0.12s steps(3);
@@ -51,10 +51,10 @@
 .joy i::before {
   content: '';
   position: absolute;
-  left: -10px;
-  top: -22px;
-  width: 28px;
-  height: 28px;
+  left: calc(-10 * var(--px));
+  top: calc(-22 * var(--px));
+  width: calc(28 * var(--px));
+  height: calc(28 * var(--px));
   border-radius: 50%;
   background: radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--c-text) 70%, transparent) 0 14%, transparent 15%), var(--c-red);
 }

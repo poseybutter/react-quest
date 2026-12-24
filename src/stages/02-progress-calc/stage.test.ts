@@ -1,5 +1,7 @@
 import { calcProgress } from './calcProgress.js'
+import html from './index.html?raw'
 import stage from './index'
+import { start } from './main.js'
 
 describe('STAGE 02 · 수강률 계산기 만들기', () => {
   it(stage.meta.criteria[0], () => {
@@ -14,6 +16,18 @@ describe('STAGE 02 · 수강률 계산기 만들기', () => {
     expect(stage.sources.map((s) => s.name)).toContain('calcProgress.js')
     expect(stage.answer.testResult).toContain('35.7%')
     expect(stage.answer.testResult).toContain('계산 불가')
+  })
+
+  it('입력값을 바꾸면 화면의 수강률이 바뀐다', () => {
+    const doc = new DOMParser().parseFromString(html, 'text/html')
+    const result = doc.querySelector('#result')!
+    const total = doc.querySelector<HTMLInputElement>('#total')!
+    start(doc)
+    expect(result.textContent).toBe('35.7%')
+
+    total.value = '0'
+    total.dispatchEvent(new Event('input'))
+    expect(result.textContent).toBe('계산 불가')
   })
 
   describe('예외 입력', () => {
