@@ -1,0 +1,10 @@
+@import '@fontsource/press-start-2p/400.css';
+
+/* 둥근모꼴+Fixedsys — 출처·라이선스: src/assets/fonts/FONT.md */
+@font-face {
+  font-family: 'DungGeunMo';
+  src: url('../../assets/fonts/dunggeunmo-subset.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

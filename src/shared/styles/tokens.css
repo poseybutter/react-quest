@@ -1,0 +1,54 @@
+:root {
+  /* 색상 */
+  --c-bg-0: #01030f;
+  --c-bg-1: #070e33;
+  --c-bg-2: #101c52;
+  --c-text: #ffffff;
+  --c-text-dim: #a9b9ff;
+  --c-yellow: #ffff55;
+  --c-yellow-deep: #b8860b;
+  --c-green: #5be37d;
+  --c-pink: #ff5fb0;
+  --c-pink-soft: #ff88cc;
+  --c-pink-deep: #d9549f;
+  --c-cyan: #4fc3f7;
+  --c-gold: #ffd84a;
+  --c-panel-edge: #2e8fd6;
+  --c-panel-light: #9ad4ff;
+  --c-panel-line: #145a96;
+  --c-panel-bg: #0e2a63;
+  --c-panel-deep: #0a1f4a;
+  --c-ink: #000000;
+  --c-danger: #ff5555;
+
+  /* 스테이지 선택 화면 */
+  --c-night: #050a26;
+  --c-night-panel: #0a1238;
+  --c-stripe-light: #2c2474;
+  --c-stripe-dark: #1b1c5c;
+  --c-text-soft: #c3ccff;
+  --c-locked: #171c45;
+  --c-locked-text: #a9b3e6;
+  --c-muted: #565b8a;
+  --c-muted-deep: #2f335c;
+  --c-tint: #343a6e;
+  --c-band: #6a45c9;
+
+  /* 타이포 */
+  /* Press Start 2P 에는 한글이 없어 한글은 둥근모꼴로 이어 받는다 */
+  --font-pixel: 'Press Start 2P', 'DungGeunMo', monospace;
+  --font-body: 'DungGeunMo', 'Courier New', monospace;
+  --font-code: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* 간격·형태 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius-key: 5px;
+
+  /* 레이아웃 */
+  --content-w: 960px;
+}
