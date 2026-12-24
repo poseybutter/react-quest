@@ -8,3 +8,20 @@
   font-style: normal;
   font-display: swap;
 }
+
+/* 에이투지체 — 결과물 미리보기 전용. 이 글꼴을 쓰는 화면에서만 내려받는다 */
+@font-face {
+  font-family: 'A2Z';
+  src: url('../../assets/fonts/a2z-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'A2Z';
+  src: url('../../assets/fonts/a2z-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

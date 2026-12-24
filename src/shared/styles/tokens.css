@@ -40,6 +40,7 @@
   /* Press Start 2P 에는 한글이 없어 한글은 둥근모꼴로 이어 받는다 */
   --font-pixel: 'Press Start 2P', 'DungGeunMo', monospace;
   --font-body: 'DungGeunMo', 'Courier New', monospace;
+  --font-preview: 'A2Z', sans-serif;
   --font-code: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   /* 간격 */

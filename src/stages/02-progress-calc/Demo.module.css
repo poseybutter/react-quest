@@ -1,11 +1,14 @@
 .calc {
   display: grid;
+  place-content: center;
+  padding: 16px;
+  font-family: var(--font-pixel);
+  -webkit-font-smoothing: none;
   gap: 20px;
   text-align: center;
 }
 
 .calc output {
-  font-family: var(--font-pixel);
   font-size: clamp(32px, 7vw, 56px);
   line-height: 1.1;
 }

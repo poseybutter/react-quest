@@ -1,27 +1,31 @@
+/* 결과물이 화면을 가득 채우게 늘린다. 글꼴은 에이투지체 (터미널은 도트 글꼴) */
 .demo {
+  display: grid;
   width: 100%;
+  font-family: var(--font-preview);
+  font-size: 18px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
 }
 
 .demo input {
-  width: 74px;
-  height: 44px;
+  width: 84px;
+  height: 46px;
   padding: 0 8px;
   border: 0;
   background: var(--c-night);
   color: var(--c-text);
   text-align: center;
-  font-family: var(--font-body);
-  font-size: 17px;
+  font: inherit;
 }
 
 .demo button {
-  min-height: 44px;
+  min-height: 46px;
   padding: 0 16px;
   border: 0;
   background: var(--c-yellow);
   color: var(--c-ink);
-  font-family: var(--font-body);
-  font-size: 17px;
+  font: inherit;
   cursor: pointer;
 }
 

@@ -10,3 +10,13 @@
 
 원본 `.woff` 전체 파일(1.6MB)은 저장소에 포함하지 않음.
 Press Start 2P는 `@fontsource/press-start-2p` (SIL OFL 1.1).
+
+## 에이투지체 (A2Z)
+
+| 항목 | 내용 |
+|------|------|
+| 용도 | 결과물 미리보기 (오락기 화면 안) |
+| 디자인 | 이주임 (라틴 베이스: Outfit) |
+| 라이선스 | SIL 오픈폰트라이선스(OFL) |
+| 배포처 | https://freesentation.blog/a2z |
+| 파일 | v1.001 공식 WOFF2의 Regular · Bold (가공 없음, 파일 이름만 변경) |

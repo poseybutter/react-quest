@@ -1,18 +1,21 @@
+/* 두 부품 모두 오락기 화면을 가득 채운다 */
 .terminal {
-  padding: 16px;
+  padding: clamp(18px, 4vw, 32px);
   background: var(--c-night);
   text-align: left;
+  /* 터미널만 도트 글꼴 (둥근모꼴+Fixedsys) */
+  font-family: var(--font-body);
+  -webkit-font-smoothing: none;
 }
 
 .prompt {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   color: var(--c-text-soft);
 }
 
 .terminalOut {
   margin: 0;
-  font-family: var(--font-body);
-  line-height: 1.7;
+  font: inherit;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -20,7 +23,7 @@
 .frame {
   display: block;
   width: 100%;
-  height: 240px;
+  height: 100%;
   border: 0;
   background: var(--c-text);
 }

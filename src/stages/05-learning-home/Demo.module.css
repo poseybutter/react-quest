@@ -1,0 +1,7 @@
+/* 풀이의 카드 배경(흰색)을 화면 끝까지 이어 준다 */
+.page {
+  display: grid;
+  align-content: center;
+  padding: 12px;
+  background: var(--c-text);
+}

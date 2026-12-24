@@ -92,10 +92,7 @@
 
 .screen {
   display: grid;
-  align-items: center;
-  justify-items: center;
   height: clamp(300px, 100svh - 480px, 460px);
-  padding: clamp(14px, 3vw, 28px);
   overflow: auto;
   background: var(--c-screen);
 }
