@@ -1,5 +1,5 @@
 .terminal {
-  padding: clamp(18px, 4vw, 32px);
+  padding: 1.6em;
   background: var(--c-night);
   text-align: left;
   font-family: var(--font-body);
@@ -7,7 +7,7 @@
 }
 
 .prompt {
-  margin: 0 0 14px;
+  margin: 0 0 0.8em;
   color: var(--c-text-soft);
 }
 

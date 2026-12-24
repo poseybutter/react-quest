@@ -2,15 +2,15 @@
   display: grid;
   width: 100%;
   font-family: var(--font-preview);
-  font-size: 18px;
+  font-size: max(calc(18 * var(--px)), 15px);
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
 
 .demo input {
-  width: 84px;
-  height: 46px;
-  padding: 0 8px;
+  width: 4.6em;
+  height: 2.5em;
+  padding: 0 0.4em;
   border: 0;
   background: var(--c-night);
   color: var(--c-text);
@@ -19,8 +19,8 @@
 }
 
 .demo button {
-  min-height: 46px;
-  padding: 0 16px;
+  min-height: 2.5em;
+  padding: 0 0.9em;
   border: 0;
   background: var(--c-yellow);
   color: var(--c-ink);
