@@ -1,0 +1,126 @@
+/* 스테이지 선택 화면 — 홈의 밤하늘 남색·벽돌 보라를 어둡게 쓴 대각선 띠 */
+.screen {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px max(16px, 4vw);
+  overflow: hidden;
+  background:
+    linear-gradient(to top, var(--c-night) 0, transparent 62%),
+    repeating-linear-gradient(115deg, var(--c-stripe-light) 0 70px, var(--c-stripe-dark) 70px 140px);
+}
+
+/* 주사선 */
+.screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, 0.18) 2px 4px);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+}
+
+.home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+.home:hover {
+  color: var(--c-yellow);
+}
+
+.count {
+  margin: 0;
+  color: var(--c-pink-soft);
+}
+
+.count b {
+  margin-left: 6px;
+  font-weight: 400;
+  color: var(--c-text);
+}
+
+.main {
+  flex: 1;
+  width: min(max(1080px, 58vw), 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(14px, 2.4vh, 24px);
+}
+
+.title {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-size: clamp(15px, 4.4vw, 36px);
+  line-height: 1.3;
+  color: var(--c-yellow);
+  text-shadow: 3px 3px 0 var(--c-ink);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.help {
+  padding-top: 16px;
+  text-align: center;
+  color: var(--c-text-soft);
+  font-size: 15px;
+}
+
+.help p {
+  margin: 0;
+}
+
+.help kbd {
+  margin: 0 3px;
+  padding: 5px 6px 4px;
+  border: 2px solid var(--c-text);
+  background: var(--c-ink);
+  color: var(--c-text);
+  font-family: var(--font-pixel);
+  font-size: 11px;
+}
+
+.tap {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .main {
+    justify-content: flex-start;
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .keys {
+    display: none;
+  }
+
+  .tap {
+    display: block;
+  }
+}

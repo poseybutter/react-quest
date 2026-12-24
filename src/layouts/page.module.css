@@ -1,0 +1,45 @@
+.wrap {
+  width: min(var(--content-w), 100%);
+  display: grid;
+  gap: var(--space-4);
+}
+
+.title {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-size: clamp(16px, 3.4vw, 28px);
+  line-height: 1.6;
+  color: var(--c-yellow);
+  text-shadow: 3px 3px 0 var(--c-ink);
+  word-break: keep-all;
+}
+
+.crumb {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: var(--c-green);
+}
+
+.actions,
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.pager {
+  justify-content: space-between;
+}
+
+.soon {
+  margin: 0;
+  padding: var(--space-5) 0;
+  text-align: center;
+  color: var(--c-text-dim);
+  word-break: keep-all;
+}

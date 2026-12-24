@@ -1,0 +1,16 @@
+---
+import { KeyShortcuts } from '@features/arcade/KeyShortcuts'
+import { Logo } from '@features/arcade/Logo'
+import { StartPanel } from '@features/arcade/StartPanel'
+import arcade from '@features/arcade/arcade.module.css'
+import ArcadeLayout from '@layouts/ArcadeLayout.astro'
+---
+
+<ArcadeLayout>
+  <div class={arcade.home}>
+    <Logo />
+    <StartPanel />
+    <p class={`${arcade.press} blink`}>PRESS START</p>
+  </div>
+  <KeyShortcuts client:load enter="/stages/" />
+</ArcadeLayout>

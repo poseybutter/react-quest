@@ -1,0 +1,15 @@
+---
+import ArcadeLayout from '@layouts/ArcadeLayout.astro'
+import page from '@layouts/page.module.css'
+import { PixelButton } from '@shared/ui/PixelButton'
+---
+
+<ArcadeLayout title="GAME OVER — REACT QUEST">
+  <div class={page.wrap}>
+    <h1 class={page.title}>GAME OVER</h1>
+    <p class={page.soon}>없는 페이지예요. 주소를 확인하거나 처음으로 돌아가요.</p>
+    <div class={page.actions}>
+      <PixelButton to="/">처음으로</PixelButton>
+    </div>
+  </div>
+</ArcadeLayout>

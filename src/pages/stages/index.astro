@@ -1,0 +1,17 @@
+---
+import { StageSelect } from '@features/stage-select/StageSelect'
+import BaseLayout from '@layouts/BaseLayout.astro'
+import { slots } from '@stages/registry'
+
+const summaries = slots.map((s) => ({
+  id: s.id,
+  topic: s.topic,
+  title: s.title,
+  minutes: s.minutes,
+  criteria: s.stage?.meta.criteria.length ?? 0,
+}))
+---
+
+<BaseLayout title="STAGE SELECT — REACT QUEST">
+  <StageSelect client:load slots={summaries} />
+</BaseLayout>
