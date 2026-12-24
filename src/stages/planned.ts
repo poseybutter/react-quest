@@ -2,7 +2,7 @@ import type { PlannedStage } from './types'
 
 /** 구현된 스테이지 폴더가 우선 */
 export const ROADMAP: readonly PlannedStage[] = [
-  { id: '01', topic: '시작', title: '나의 React 학습 목표 세우기', minutes: 10 },
+  { id: '01', topic: '들어가며', title: '나의 React 학습 목표 세우기', minutes: 10 },
   { id: '02', topic: '자바스크립트 기본', title: '수강률 계산기 만들기', minutes: 15 },
   { id: '03', topic: '자바스크립트 심화', title: '남은 섹션만 골라내기', minutes: 25 },
   { id: '04', topic: 'Node.js 기초', title: '터미널에서 진도표 출력하기', minutes: 20 },
