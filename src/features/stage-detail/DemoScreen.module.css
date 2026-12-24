@@ -1,0 +1,31 @@
+.demo {
+  width: 100%;
+}
+
+.demo input {
+  width: 74px;
+  height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: var(--c-night);
+  color: var(--c-text);
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 17px;
+}
+
+.demo button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  background: var(--c-yellow);
+  color: var(--c-ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.demo button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

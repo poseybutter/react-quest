@@ -16,24 +16,11 @@
   word-break: keep-all;
 }
 
-.crumb {
-  margin: 0;
-  text-align: center;
-  font-family: var(--font-pixel);
-  font-size: 11px;
-  color: var(--c-green);
-}
-
-.actions,
-.pager {
+.actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-3);
-}
-
-.pager {
-  justify-content: space-between;
 }
 
 .soon {
@@ -42,4 +29,11 @@
   text-align: center;
   color: var(--c-text-dim);
   word-break: keep-all;
+}
+
+.comingSoon {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: clamp(18px, 4.4vw, 30px);
+  color: var(--c-text-soft);
 }

@@ -58,22 +58,8 @@
   color: var(--c-text-soft);
 }
 
-.gauge {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-
-.gauge i {
-  width: 34px;
-  height: 14px;
-  border: 2px solid var(--c-text);
-  background: var(--c-ink);
-}
-
-.gauge i[data-on] {
-  background: var(--c-green);
+.soon {
+  color: var(--c-text-soft);
 }
 
 .start {
@@ -133,10 +119,6 @@
 
   .sub {
     font-size: 15px;
-  }
-
-  .gauge i {
-    width: 20px;
   }
 
   .start {

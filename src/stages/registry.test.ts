@@ -4,9 +4,9 @@ import { defineStage, type StageModule } from './types'
 
 const make = (id: string, over: Partial<StageModule['meta']> = {}): StageModule =>
   defineStage({
-    meta: { id, topic: 't', title: `title-${id}`, summary: 's', minutes: 5, criteria: ['c'], ...over },
+    meta: { id, topic: 't', title: `title-${id}`, minutes: 5, criteria: ['c'], ...over },
     sources: [{ name: 'a.js', code: '', language: 'js' }],
-    submission: 'x',
+    answer: { implementation: 'x', testResult: 'y' },
   })
 
 describe('buildRegistry', () => {
@@ -23,10 +23,12 @@ describe('buildRegistry', () => {
     expect(() => buildRegistry({ './a/index.ts': { default: make('1') } })).toThrow(/두 자리/)
   })
 
-  it('완료 기준·풀이 코드가 비면 거부한다', () => {
+  it('완료 기준·풀이 코드·답이 비면 거부한다', () => {
     expect(() => buildRegistry({ './a/index.ts': { default: make('01', { criteria: [] }) } })).toThrow(/완료 기준/)
     const noSource = { ...make('01'), sources: [] }
     expect(() => buildRegistry({ './a/index.ts': { default: noSource } })).toThrow(/풀이 코드/)
+    const noAnswer = { ...make('01'), answer: { implementation: 'x', testResult: ' ' } }
+    expect(() => buildRegistry({ './a/index.ts': { default: noAnswer } })).toThrow(/테스트 결과/)
   })
 })
 
@@ -57,17 +59,23 @@ describe('실제 스테이지 등록 현황', () => {
     expect(slots.filter((s) => s.stage)).toHaveLength(5)
   })
 
-  it('모든 스테이지에 제출 문구·완료 기준·풀이 코드가 있다', () => {
+  it('모든 스테이지에 답·완료 기준·풀이 코드가 있다', () => {
     for (const s of stages) {
-      expect(s.submission.trim().length, `${s.meta.id} submission`).toBeGreaterThan(0)
+      expect(s.answer.implementation.trim().length, `${s.meta.id} implementation`).toBeGreaterThan(0)
+      expect(s.answer.testResult.trim().length, `${s.meta.id} testResult`).toBeGreaterThan(0)
       expect(s.meta.criteria.length, `${s.meta.id} criteria`).toBeGreaterThan(0)
       expect(s.sources.every((f) => f.code.trim().length > 0), `${s.meta.id} sources`).toBe(true)
     }
   })
 
+  it.each(stages.map((s) => [s.meta.id, s] as const))('STAGE %s: 제출 양식 글자 수(핵심 코드 8,000자, 나머지 4,000자) 이내', (_, s) => {
+    expect(s.sources.reduce((n, f) => n + f.code.length, 0)).toBeLessThanOrEqual(8000)
+    expect(s.answer.implementation.length + s.answer.testResult.length).toBeLessThanOrEqual(4000)
+  })
+
   it('팀 간 순위·비교 표현이 없다', () => {
     for (const s of stages) {
-      const text = [s.submission, s.meta.title, s.meta.summary, ...s.sources.map((f) => f.code)].join('\n')
+      const text = [s.answer.implementation, s.answer.testResult, s.meta.title, ...s.sources.map((f) => f.code)].join('\n')
       expect(text, s.meta.id).not.toMatch(/순위|랭킹|리더보드|1위/)
     }
   })

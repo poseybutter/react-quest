@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react'
 import { withBase } from '@shared/lib/url'
 import { moveIndex } from './moveIndex'
-import { isReady, type SlotSummary } from './types'
+import type { SlotSummary } from './types'
 
 /** START 연출을 보여주는 시간 */
 const START_MS = 900
@@ -11,28 +11,25 @@ const prefersReducedMotion = () => window.matchMedia?.('(prefers-reduced-motion:
 
 interface Options {
   slots: readonly SlotSummary[]
-  /** 사용자가 직접 고르기 전에 가리킬 칸 */
-  initialIndex: number
   navigate: (url: string) => void
 }
 
 /** 1P 커서: 방향키·마우스·터치로 고르고, Enter·클릭으로 입장(START 연출 → 이동) */
-export function useStageCursor({ slots, initialIndex, navigate }: Options) {
-  const [picked, setPicked] = useState<number>()
+export function useStageCursor({ slots, navigate }: Options) {
+  const [current, setCurrent] = useState(0)
   const [starting, setStarting] = useState<SlotSummary>()
   const [denied, setDenied] = useState(false)
   const listRef = useRef<HTMLUListElement>(null)
   const viaTouch = useRef(false)
-  const current = picked ?? initialIndex
 
   const pick = (index: number) => {
-    setPicked(index)
+    setCurrent(index)
     setDenied(false)
   }
 
   const enter = (target: SlotSummary) => {
     if (starting) return
-    if (!isReady(target)) setDenied(true)
+    if (!target.ready) setDenied(true)
     else if (prefersReducedMotion()) navigate(stageUrl(target.id))
     else setStarting(target)
   }

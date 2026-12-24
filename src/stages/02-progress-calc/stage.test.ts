@@ -12,8 +12,8 @@ describe('STAGE 02 · 수강률 계산기 만들기', () => {
 
   it(stage.meta.criteria[2], () => {
     expect(stage.sources.map((s) => s.name)).toContain('calcProgress.js')
-    expect(stage.submission).toContain('35.7%')
-    expect(stage.submission).toContain('계산 불가')
+    expect(stage.answer.testResult).toContain('35.7%')
+    expect(stage.answer.testResult).toContain('계산 불가')
   })
 
   describe('예외 입력', () => {

@@ -27,6 +27,6 @@ describe('STAGE 05 · 학습 홈 화면 조립하기', () => {
   it(stage.meta.criteria[2], () => {
     expect(appSrc).toMatch(/<Header /)
     expect(appSrc).toMatch(/<TodayGoal /)
-    expect(stage.submission).toContain('npm run dev')
+    expect(stage.answer.implementation).toContain('npm run dev')
   })
 })

@@ -8,7 +8,7 @@ const summaries = slots.map((s) => ({
   topic: s.topic,
   title: s.title,
   minutes: s.minutes,
-  criteria: s.stage?.meta.criteria.length ?? 0,
+  ready: Boolean(s.stage),
 }))
 ---
 

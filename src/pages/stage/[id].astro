@@ -1,47 +1,30 @@
 ---
-import { KeyShortcuts } from '@features/arcade/KeyShortcuts'
+import { getSprites } from '@features/arcade/sprites'
+import { DemoScreen } from '@features/stage-detail/DemoScreen'
+import { Joystick } from '@features/stage-detail/Joystick'
 import { demoIds } from '@features/stage-detail/loadDemo'
-import { StageView } from '@features/stage-detail/StageView'
-import ArcadeLayout from '@layouts/ArcadeLayout.astro'
+import { StageCabinet } from '@features/stage-detail/StageCabinet'
+import BaseLayout from '@layouts/BaseLayout.astro'
 import page from '@layouts/page.module.css'
-import { Panel } from '@shared/ui/Panel'
-import { PixelButton } from '@shared/ui/PixelButton'
 import { neighbors, slots } from '@stages/registry'
 
 // 스테이지 하나당 정적 페이지 하나: /stage/01/ … /stage/14/
 export function getStaticPaths() {
-  return slots.map((slot) => ({
-    params: { id: slot.id },
-    props: {
-      slot: { id: slot.id, topic: slot.topic, title: slot.title },
-      stage: slot.stage ? { ...slot.stage, hasDemo: demoIds.includes(slot.id) } : null,
-      ...neighbors(slot.id),
-    },
-  }))
+  return slots.map(({ id, title }) => {
+    const { prev, next } = neighbors(id)
+    return {
+      params: { id },
+      props: { id, title, prev: prev && `/stage/${prev}/`, next: next && `/stage/${next}/` },
+    }
+  })
 }
 
-const { slot, stage, prev, next } = Astro.props
-const stagePath = (id: string) => `/stage/${id}/`
+const { id, title, prev, next } = Astro.props
 ---
 
-<ArcadeLayout title={`STAGE ${slot.id} · ${slot.title} — REACT QUEST`}>
-  <div class={page.wrap}>
-    <p class={page.crumb}>STAGE {slot.id} · {slot.topic}</p>
-    <h1 class={page.title}>{slot.title}</h1>
-    {
-      stage ? (
-        <StageView client:load stage={stage} />
-      ) : (
-        <Panel label={`STAGE ${slot.id}`}>
-          <p class={page.soon}>COMING SOON — 아직 준비 중인 스테이지예요.</p>
-        </Panel>
-      )
-    }
-    <nav class={page.pager} aria-label="스테이지 이동">
-      <PixelButton to={prev ? stagePath(prev) : '#'} disabled={!prev} size="small" variant="ghost" aria-label="이전 스테이지">◁ PREV</PixelButton>
-      <PixelButton to="/stages/" size="small">목록</PixelButton>
-      <PixelButton to={next ? stagePath(next) : '#'} disabled={!next} size="small" variant="ghost" aria-label="다음 스테이지">NEXT ▷</PixelButton>
-    </nav>
-  </div>
-  <KeyShortcuts client:load prev={prev ? stagePath(prev) : undefined} next={next ? stagePath(next) : undefined} />
-</ArcadeLayout>
+<BaseLayout title={`STAGE ${id} · ${title} — REACT QUEST`}>
+  <StageCabinet id={id} title={title} mascot={getSprites().player}>
+    {demoIds.includes(id) ? <DemoScreen client:load id={id} /> : <p class={page.comingSoon}>COMING SOON</p>}
+    <Joystick slot="stick" client:load prev={prev} next={next} />
+  </StageCabinet>
+</BaseLayout>

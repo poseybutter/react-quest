@@ -2,7 +2,8 @@ import { defineStage } from '../types'
 import appSrc from './App.jsx?raw'
 import appCss from './App.css?raw'
 import headerSrc from './Header.jsx?raw'
-import submission from './submission.md?raw'
+import implementation from './implementation.md?raw'
+import testResult from './test-result.md?raw'
 import todayGoalSrc from './TodayGoal.jsx?raw'
 
 export default defineStage({
@@ -10,7 +11,6 @@ export default defineStage({
     id: '05',
     topic: 'React.js 개론',
     title: '학습 홈 화면 조립하기',
-    summary: 'Vite로 React 앱을 만들고, 팀 이름과 오늘의 학습 목표가 보이는 첫 화면을 구성해 보세요.',
     minutes: 20,
     criteria: [
       '개발 서버에서 기본 화면을 학습 홈으로 바꿨어요.',
@@ -24,5 +24,5 @@ export default defineStage({
     { name: 'TodayGoal.jsx', code: todayGoalSrc, language: 'jsx' },
     { name: 'App.css', code: appCss, language: 'css' },
   ],
-  submission,
+  answer: { implementation, testResult },
 })

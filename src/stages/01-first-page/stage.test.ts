@@ -17,7 +17,7 @@ describe('STAGE 01 · 첫 학습 페이지 열기', () => {
   })
 
   it(stage.meta.criteria[2], () => {
-    expect(stage.submission).toContain('실행 방법')
-    expect(stage.submission).toContain('<!DOCTYPE html>')
+    expect(stage.answer.implementation).toContain('실행 방법')
+    expect(stage.sources[0].code).toContain('<!DOCTYPE html>')
   })
 })

@@ -4,8 +4,6 @@ export interface SlotSummary {
   topic: string
   title: string
   minutes: number
-  /** 완료 기준 개수 (미구현이면 0 → COMING SOON) */
-  criteria: number
+  /** 결과물이 올라온 스테이지 (아니면 COMING SOON) */
+  ready: boolean
 }
-
-export const isReady = (slot: SlotSummary) => slot.criteria > 0

@@ -12,14 +12,7 @@
   --c-pink-soft: #ff88cc;
   --c-pink-deep: #d9549f;
   --c-cyan: #4fc3f7;
-  --c-gold: #ffd84a;
-  --c-panel-edge: #2e8fd6;
-  --c-panel-light: #9ad4ff;
-  --c-panel-line: #145a96;
-  --c-panel-bg: #0e2a63;
-  --c-panel-deep: #0a1f4a;
   --c-ink: #000000;
-  --c-danger: #ff5555;
 
   /* 스테이지 선택 화면 */
   --c-night: #050a26;
@@ -34,20 +27,28 @@
   --c-tint: #343a6e;
   --c-band: #6a45c9;
 
+  /* 결과물 화면 (오락기) */
+  --c-room: #0b1440;
+  --c-screen: #0a1a52;
+  --c-cab: #2f66d0;
+  --c-cab-deck: #2350a8;
+  --c-cab-edge: #7aa5f5;
+  --c-red: #e8283c;
+  --c-metal: #8d90a8;
+
   /* 타이포 */
   /* Press Start 2P 에는 한글이 없어 한글은 둥근모꼴로 이어 받는다 */
   --font-pixel: 'Press Start 2P', 'DungGeunMo', monospace;
   --font-body: 'DungGeunMo', 'Courier New', monospace;
   --font-code: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
-  /* 간격·형태 */
+  /* 간격 */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 24px;
   --space-6: 32px;
-  --radius-key: 5px;
 
   /* 레이아웃 */
   --content-w: 960px;

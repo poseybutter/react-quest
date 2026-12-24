@@ -12,15 +12,14 @@ interface Props {
 
 const { title, description } = Astro.props
 
-// HUD 의 CLEAR 수 계산에 필요한 최소 정보만 화면(React)으로 넘긴다
-const catalog = slots.map((s) => ({ id: s.id, criteria: s.stage?.meta.criteria.length ?? 0 }))
+const cleared = slots.filter((s) => s.stage).length
 ---
 
 <BaseLayout title={title} description={description}>
   <!-- 배경은 화면 크기에 맞춰 배치하므로 브라우저에서만 그린다 -->
   <ArcadeStage client:only="react" />
   <div class={arcade.screen}>
-    <Hud client:load catalog={catalog} />
+    <Hud cleared={cleared} total={slots.length} />
     <p class={arcade.round}>ROUND 01</p>
     <main class={arcade.main}>
       <slot />

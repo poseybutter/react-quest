@@ -8,11 +8,10 @@ import type { SlotSummary } from './types'
 
 describe('StageSelect', () => {
   const slots: SlotSummary[] = [
-    { id: '01', topic: 'a', title: '첫 번째', minutes: 10, criteria: 3 },
-    { id: '02', topic: 'b', title: '두 번째', minutes: 10, criteria: 2 },
-    { id: '03', topic: 'c', title: '세 번째', minutes: 10, criteria: 0 },
+    { id: '01', topic: 'a', title: '첫 번째', minutes: 10, ready: true },
+    { id: '02', topic: 'b', title: '두 번째', minutes: 10, ready: true },
+    { id: '03', topic: 'c', title: '세 번째', minutes: 10, ready: false },
   ]
-  const save = (value: object) => localStorage.setItem('react-quest:progress:v1', JSON.stringify(value))
   const preview = () => screen.getByRole('heading', { level: 2 })
 
   it('구현된 칸은 링크, 아닌 칸은 준비 중 버튼', () => {
@@ -22,13 +21,11 @@ describe('StageSelect', () => {
     expect(screen.getByRole('button', { name: /STAGE 03.*준비 중/ })).toHaveAttribute('aria-disabled', 'true')
   })
 
-  it('저장된 체크 기록으로 CLEAR 수와 완료 기준을 보여주고, 못 깬 첫 스테이지를 가리킨다', () => {
-    save({ '01': [0, 1, 2], '02': [1] })
+  it('결과물이 올라온 스테이지에 CLEAR 를 표시하고 개수를 센다', () => {
     render(<StageSelect slots={slots} />)
-    expect(screen.getByText('01/03')).toBeInTheDocument()
+    expect(screen.getByText('02/03')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'STAGE 01 첫 번째 (클리어)' })).toBeInTheDocument()
-    expect(preview()).toHaveTextContent('두 번째')
-    expect(screen.getByText('완료 기준 1/2')).toBeInTheDocument()
+    expect(preview()).toHaveTextContent('첫 번째')
   })
 
   it('방향키로 커서를 옮기면 미리보기가 바뀐다', async () => {

@@ -17,6 +17,7 @@ export function buildRegistry(modules: StageModules): StageModule[] {
     if (!ID_PATTERN.test(stage.meta.id)) throw new Error(`${where}: id 는 두 자리 숫자 (받은 값: ${stage.meta.id})`)
     if (stage.meta.criteria.length === 0) throw new Error(`${where}: 완료 기준이 비어 있음`)
     if (stage.sources.length === 0) throw new Error(`${where}: 풀이 코드가 비어 있음`)
+    if (!stage.answer.implementation.trim() || !stage.answer.testResult.trim()) throw new Error(`${where}: 구현 내용·테스트 결과가 비어 있음`)
     return stage
   })
 

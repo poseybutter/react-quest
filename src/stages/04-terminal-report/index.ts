@@ -1,14 +1,14 @@
 import { defineStage } from '../types'
 import mainSrc from './main.js?raw'
 import progressSrc from './progress.js?raw'
-import submission from './submission.md?raw'
+import implementation from './implementation.md?raw'
+import testResult from './test-result.md?raw'
 
 export default defineStage({
   meta: {
     id: '04',
     topic: 'Node.js 기초',
     title: '터미널에서 진도표 출력하기',
-    summary: '수강률을 계산하는 파일과 결과를 출력하는 파일을 분리하고, 명령 한 줄로 두 팀의 진도를 출력해 보세요.',
     minutes: 20,
     criteria: [
       'progress.js의 계산 함수를 main.js에서 불러와요.',
@@ -20,5 +20,5 @@ export default defineStage({
     { name: 'progress.js', code: progressSrc, language: 'js' },
     { name: 'main.js', code: mainSrc, language: 'js' },
   ],
-  submission,
+  answer: { implementation, testResult },
 })
