@@ -1,0 +1,6 @@
+.page {
+  display: grid;
+  align-content: center;
+  padding: 12px;
+  background: var(--c-text);
+}

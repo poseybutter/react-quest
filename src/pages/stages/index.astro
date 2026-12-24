@@ -1,4 +1,5 @@
 ---
+import { demoIds } from '@features/stage-detail/loadDemo'
 import { StageSelect } from '@features/stage-select/StageSelect'
 import BaseLayout from '@layouts/BaseLayout.astro'
 import { slots } from '@stages/registry'
@@ -8,7 +9,7 @@ const summaries = slots.map((s) => ({
   topic: s.topic,
   title: s.title,
   minutes: s.minutes,
-  criteria: s.stage?.meta.criteria.length ?? 0,
+  ready: demoIds.includes(s.id),
 }))
 ---
 

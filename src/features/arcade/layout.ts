@@ -1,9 +1,3 @@
-/**
- * 시작 화면 배경 스테이지의 배치 계산 (시안의 renderVals 이식).
- * DOM 을 모르는 순수 함수라 화면 비율별로 테스트할 수 있다.
- * 좌표 단위는 "스테이지 px" — 화면에는 `k` 배율로 확대해 그린다.
- */
-
 export const TILE = 24
 
 export type RunKind = 'plat' | 'wall'
@@ -54,7 +48,6 @@ export interface StarDef {
 
 export interface ArcadeLayout {
   orientation: 'landscape' | 'portrait'
-  /** 스테이지 확대 배율 */
   k: number
   stageW: number
   stageH: number
@@ -74,8 +67,6 @@ const run = (x: number, y: number, w: number, h: number, kind: RunKind): Run => 
   kind,
 })
 
-// ── 가로 화면 기본 배치 (1440×900 기준, 좌우 대칭) ──
-// 2칸 벽 + 가운데가 뚫린 천장 + 하트 모양 발판 + 아래 계단. 가운데는 로고·패널 자리.
 function landscapeRuns(): Run[] {
   const runs: Run[] = [run(0, -60, 2, 98, 'wall'), run(58, -60, 2, 98, 'wall'), run(0, 35, 60, 3, 'wall')]
   const mirror = (x: number, y: number, w: number, h: number) => {
@@ -124,7 +115,7 @@ const ITEM_BASE: Array<Omit<ItemDef, 'delay'>> = [
 const withDelay = <T extends object>(list: T[], step: number): Array<T & { delay: string }> =>
   list.map((o, i) => ({ ...o, delay: `-${(i * step).toFixed(1)}s` }))
 
-/** 거품 26개: 인덱스에서 결정적으로 만들어 새로고침해도 같은 배치 */
+/** 새로고침해도 같은 배치 */
 export function baseBubbles(): Array<Omit<BubbleDef, 'top' | 'rise'>> {
   return Array.from({ length: 26 }, (_, i) => {
     const trapped = i % 4 === 1
@@ -152,7 +143,6 @@ export function baseStars(): StarDef[] {
 }
 
 function portrait(w: number, h: number): ArcadeLayout {
-  // 너비 720 기준 스테이지를 화면 높이만큼 세우고, 양옆 짧은 발판만 둔다
   const k = w / 720
   const H = Math.ceil(h / k)
   const rows = Math.floor(H / TILE)
@@ -195,21 +185,19 @@ function portrait(w: number, h: number): ArcadeLayout {
 }
 
 function landscape(w: number, h: number): ArcadeLayout {
-  // 1440×900 을 화면에 맞춰 확대하고, 남는 쪽(가로 또는 세로)으로 스테이지를 늘려 항상 화면을 꽉 채운다
   const k = Math.min(w / 1440, h / 900)
-  // 1e-6: 소수 오차로 1440 이 1441 로 올림되는 것 방지
+  // 부동소수점 오차로 인한 올림 방지
   const stageW = Math.ceil(w / k - 1e-6)
   const stageH = Math.ceil(h / k - 1e-6)
   const shift = stageW - 1440
   const drop = stageH - 900
-  // 세로로 늘어난 만큼: 천장·하트는 그대로, 중간 발판(적 포함)은 절반, 계단·바닥은 전부 내린다
+  // 천장 고정, 중간 발판 절반, 바닥 전체 이동
   const down = (top: number) => (top < 320 ? 0 : top < 400 ? Math.round(drop / 2) : drop)
-  // 화면 오른쪽 절반에 있는 요소는 가로로 늘어난 만큼 밀어서 대칭 유지
   const moveX = <T extends { left: number }>(o: T): T => (o.left >= 720 ? { ...o, left: o.left + shift } : o)
   const move = <T extends { left: number; top: number }>(o: T): T => ({ ...moveX(o), top: o.top + down(o.top) })
   const stretch = (r: Run): Run => {
-    if (r.top < 0) return { ...moveX(r), height: r.height + drop } // 양옆 벽: 바닥까지 연장
-    if (r.width >= 1440) return { ...r, top: r.top + drop, width: r.width + shift } // 바닥: 가로 전체
+    if (r.top < 0) return { ...moveX(r), height: r.height + drop } // 양옆 벽
+    if (r.width >= 1440) return { ...r, top: r.top + drop, width: r.width + shift } // 바닥
     return move(r)
   }
 

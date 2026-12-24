@@ -55,7 +55,6 @@
   transform: rotate(8deg);
 }
 
-/* 1P 커서 */
 .cell[data-current] {
   z-index: 1;
   outline: none;

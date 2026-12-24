@@ -29,8 +29,8 @@ describe('STAGE 04 · 터미널에서 진도표 출력하기', () => {
 
   it(stage.meta.criteria[2], () => {
     expect(stage.sources.map((s) => s.name)).toEqual(['progress.js', 'main.js'])
-    expect(stage.submission).toContain('npm run report')
-    expect(stage.submission).toContain('35.7%')
+    expect(stage.answer.testResult).toContain('npm run report')
+    expect(stage.answer.testResult).toContain('예시 팀 A: 35.7% (5/14)')
   })
 
   it('팀 간 순위·비교 표현이 없다', () => {

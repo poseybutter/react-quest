@@ -8,7 +8,6 @@ import stage from './index'
 describe('STAGE 05 · 학습 홈 화면 조립하기', () => {
   it(stage.meta.criteria[0], () => {
     render(<App />)
-    // Vite 기본 템플릿(로고·카운터)이 아니라 학습 홈이 보인다
     expect(screen.getByRole('heading', { level: 1, name: '예시 팀 A' })).toBeInTheDocument()
     expect(screen.getByText('React Quest 학습 홈')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /count is/i })).not.toBeInTheDocument()
@@ -27,6 +26,6 @@ describe('STAGE 05 · 학습 홈 화면 조립하기', () => {
   it(stage.meta.criteria[2], () => {
     expect(appSrc).toMatch(/<Header /)
     expect(appSrc).toMatch(/<TodayGoal /)
-    expect(stage.submission).toContain('npm run dev')
+    expect(stage.answer.implementation).toContain('npm run dev')
   })
 })

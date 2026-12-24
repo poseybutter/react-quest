@@ -1,7 +1,6 @@
 import { getSprites } from './sprites'
 import styles from './arcade.module.css'
 
-/** REACT QUEST 로고 (구름 + 외곽선 텍스트). 크기는 CSS 만으로 화면 폭에 맞춰 줄어든다 */
 export function Logo() {
   const { cloud } = getSprites()
 

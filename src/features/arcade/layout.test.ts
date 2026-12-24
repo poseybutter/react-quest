@@ -19,10 +19,8 @@ describe('computeLayout', () => {
     expect(l.stageW).toBe(1920)
     const shift = 480
     expect(l.mascot.left).toBe(1188 + shift)
-    // 바닥은 화면 폭만큼 늘어남
     const floor = l.runs.find((r) => r.top === 35 * TILE && r.kind === 'wall')
     expect(floor?.width).toBe(1440 + shift)
-    // 오른쪽 벽도 오른쪽 끝으로 이동
     expect(Math.max(...l.runs.map((r) => r.left))).toBe(58 * TILE + shift)
   })
 

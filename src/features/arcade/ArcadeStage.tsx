@@ -7,7 +7,6 @@ import styles from './arcade.module.css'
 
 const stars = baseStars()
 
-/** 시작 화면 배경: 밤하늘 · 타일 발판 · 떠오르는 거품 · 순찰하는 적 · 플레이어 (모두 장식) */
 export function ArcadeStage() {
   const { w, h } = useViewport()
   const layout = useMemo(() => computeLayout(w, h), [w, h])

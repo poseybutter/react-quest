@@ -1,0 +1,22 @@
+.calc {
+  display: grid;
+  place-content: center;
+  padding: 16px;
+  font-family: var(--font-pixel);
+  -webkit-font-smoothing: none;
+  gap: 20px;
+  text-align: center;
+}
+
+.calc output {
+  font-size: clamp(32px, 7vw, 56px);
+  line-height: 1.1;
+}
+
+.calc label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 8px;
+  color: var(--c-text-soft);
+}

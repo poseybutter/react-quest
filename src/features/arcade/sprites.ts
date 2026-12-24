@@ -1,9 +1,6 @@
 import { renderCells, renderRows, type Cell, type Palette, type SpriteImage } from '@shared/lib/pixel'
 
-/**
- * 시작 화면 스프라이트 (게이미피케이션 시안 Login.dc.html 의 자체 제작 도트).
- * 한 글자 = 한 픽셀, '.' 은 투명. 첫 사용 시 SVG data URI 로 1회 변환하고 캐시한다.
- */
+/** 한 글자 = 한 픽셀, '.' = 투명 */
 
 const MASCOT_ROWS = [
   '....RRRR....',
@@ -92,12 +89,11 @@ const STAR_ROWS = [
 ]
 const STAR_PALETTE: Palette = { Y: '#FFDD33' }
 
-// 로고 뒤 구름: 겹친 원 11개의 합집합, 테두리는 주황, 군데군데 반짝이는 칸
 const CLOUD_CIRCLES: ReadonlyArray<readonly [number, number, number]> = [
   [9, 9, 7], [16, 5, 6], [24, 4, 6], [31, 7, 6], [34, 12, 5], [27, 15, 5],
   [19, 15, 6], [10, 15, 5], [5, 12, 4], [20, 10, 9], [29, 10, 7],
 ]
-// 구름은 x 1~39 칸을 차지한다. 양옆을 한 칸씩 비워 이미지 가운데에 오게 41칸
+// 좌우 여백 균등을 위한 41칸
 const CLOUD_W = 41
 const CLOUD_H = 20
 
@@ -126,7 +122,6 @@ export interface ArcadeSprites {
   cloud: SpriteImage
 }
 
-/** 셀 1개를 화면 몇 px 로 그릴지 */
 export const SPRITE_SCALE = {
   mascot: 4,
   player: 4,

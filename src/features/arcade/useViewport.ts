@@ -8,7 +8,6 @@ export interface Viewport {
 const read = (): Viewport =>
   typeof window === 'undefined' ? { w: 1440, h: 900 } : { w: window.innerWidth, h: window.innerHeight }
 
-/** 창 크기. 리사이즈는 프레임당 한 번만 반영 */
 export function useViewport(): Viewport {
   const [size, setSize] = useState<Viewport>(read)
 

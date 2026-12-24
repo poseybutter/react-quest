@@ -1,43 +1,34 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { captureOnce } from './captureConsole'
 import styles from './demo.module.css'
 
 interface TerminalProps {
-  /** 캐시 키 (모듈은 한 번만 평가되므로 스테이지 안에서 유일해야 함) */
+  /** 스테이지별 고유 캐시 키 */
   id: string
-  /** 화면에 표시할 명령어 */
   command: string
-  /** CLI 파일을 동적 import 하는 함수 — console.log 출력이 터미널에 표시됨 */
+  /** 재실행 방지를 위해 컴포넌트 밖 선언 필요 */
   load: () => Promise<unknown>
 }
 
-type State = { kind: 'idle' } | { kind: 'running' } | { kind: 'done'; lines: string[] } | { kind: 'error'; message: string }
-
 export function Terminal({ id, command, load }: TerminalProps) {
-  const [state, setState] = useState<State>({ kind: 'idle' })
+  const [output, setOutput] = useState('실행 중…')
 
-  const run = async () => {
-    setState({ kind: 'running' })
-    try {
-      setState({ kind: 'done', lines: await captureOnce(id, load) })
-    } catch (e) {
-      setState({ kind: 'error', message: e instanceof Error ? e.message : String(e) })
+  useEffect(() => {
+    let alive = true
+    captureOnce(id, load).then(
+      (lines) => alive && setOutput(lines.join('\n')),
+      (e: unknown) => alive && setOutput(`에러: ${e instanceof Error ? e.message : String(e)}`),
+    )
+    return () => {
+      alive = false
     }
-  }
+  }, [id, load])
 
   return (
     <div className={styles.terminal}>
-      <div className={styles.terminalBar}>
-        <span className={styles.prompt}>$ {command}</span>
-        <button type="button" onClick={run} disabled={state.kind === 'running'}>
-          {state.kind === 'done' ? '다시 실행' : '실행'}
-        </button>
-      </div>
+      <p className={styles.prompt}>$ {command}</p>
       <pre className={styles.terminalOut} aria-live="polite" aria-label="실행 결과">
-        {state.kind === 'idle' && '실행 버튼을 눌러 결과를 확인하세요.'}
-        {state.kind === 'running' && '실행 중…'}
-        {state.kind === 'done' && state.lines.join('\n')}
-        {state.kind === 'error' && `에러: ${state.message}`}
+        {output}
       </pre>
     </div>
   )

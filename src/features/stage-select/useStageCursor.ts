@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react'
 import { withBase } from '@shared/lib/url'
 import { moveIndex } from './moveIndex'
-import { isReady, type SlotSummary } from './types'
+import type { SlotSummary } from './types'
 
-/** START 연출을 보여주는 시간 */
 const START_MS = 900
 
 export const stageUrl = (id: string) => withBase(`/stage/${id}/`)
@@ -11,28 +10,24 @@ const prefersReducedMotion = () => window.matchMedia?.('(prefers-reduced-motion:
 
 interface Options {
   slots: readonly SlotSummary[]
-  /** 사용자가 직접 고르기 전에 가리킬 칸 */
-  initialIndex: number
   navigate: (url: string) => void
 }
 
-/** 1P 커서: 방향키·마우스·터치로 고르고, Enter·클릭으로 입장(START 연출 → 이동) */
-export function useStageCursor({ slots, initialIndex, navigate }: Options) {
-  const [picked, setPicked] = useState<number>()
+export function useStageCursor({ slots, navigate }: Options) {
+  const [current, setCurrent] = useState(0)
   const [starting, setStarting] = useState<SlotSummary>()
   const [denied, setDenied] = useState(false)
   const listRef = useRef<HTMLUListElement>(null)
   const viaTouch = useRef(false)
-  const current = picked ?? initialIndex
 
   const pick = (index: number) => {
-    setPicked(index)
+    setCurrent(index)
     setDenied(false)
   }
 
   const enter = (target: SlotSummary) => {
     if (starting) return
-    if (!isReady(target)) setDenied(true)
+    if (!target.ready) setDenied(true)
     else if (prefersReducedMotion()) navigate(stageUrl(target.id))
     else setStarting(target)
   }
@@ -43,7 +38,7 @@ export function useStageCursor({ slots, initialIndex, navigate }: Options) {
     return () => clearTimeout(timer)
   }, [starting, navigate])
 
-  // 뒤로 가기로 돌아왔을 때(bfcache) START 연출이 남아 있지 않게 한다
+  // 뒤로 가기 복원 시 START 연출 초기화
   useEffect(() => {
     const reset = (e: PageTransitionEvent) => {
       if (e.persisted) setStarting(undefined)
@@ -73,14 +68,13 @@ export function useStageCursor({ slots, initialIndex, navigate }: Options) {
   })
 
   const onClick = (e: MouseEvent, index: number, previewFirst: boolean) => {
-    // 새 탭으로 열기(Ctrl·가운데 클릭 등)는 브라우저 기본 동작 그대로
+    // 새 탭 열기는 브라우저 기본 동작 유지
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return
     e.preventDefault()
     pick(index)
     if (!previewFirst) enter(slots[index])
   }
 
-  /** 칸 하나에 붙이는 속성 */
   const cellProps = (index: number) => ({
     'data-cell': true,
     'data-current': index === current || undefined,
@@ -95,7 +89,7 @@ export function useStageCursor({ slots, initialIndex, navigate }: Options) {
     onFocus: () => {
       if (!viaTouch.current) pick(index)
     },
-    // 터치는 첫 탭 = 미리보기, 한 번 더 탭 = 입장
+    // 터치: 첫 탭 미리보기, 두 번째 탭 입장
     onClick: (e: MouseEvent) => onClick(e, index, viaTouch.current && index !== current),
   })
 

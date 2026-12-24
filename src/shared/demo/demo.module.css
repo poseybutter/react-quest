@@ -1,39 +1,27 @@
 .terminal {
-  border: 2px solid var(--c-panel-line);
-  background: var(--c-ink);
-}
-
-.terminalBar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  background: var(--c-panel-deep);
-  border-bottom: 2px solid var(--c-panel-line);
+  padding: clamp(18px, 4vw, 32px);
+  background: var(--c-night);
+  text-align: left;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: none;
 }
 
 .prompt {
-  color: var(--c-green);
-  font-family: var(--font-code);
-  font-size: 14px;
+  margin: 0 0 14px;
+  color: var(--c-text-soft);
 }
 
 .terminalOut {
   margin: 0;
-  padding: var(--space-3);
-  min-height: 96px;
-  color: var(--c-text);
-  font-family: var(--font-code);
-  font-size: 14px;
-  line-height: 1.7;
+  font: inherit;
   white-space: pre-wrap;
-  overflow-x: auto;
+  overflow-wrap: anywhere;
 }
 
 .frame {
+  display: block;
   width: 100%;
-  min-height: 220px;
-  border: 2px solid var(--c-panel-line);
+  height: 100%;
+  border: 0;
   background: var(--c-text);
 }
