@@ -48,7 +48,6 @@ button {
   border: 0;
 }
 
-/* 공통 애니메이션 (스텝 단위로 끊어서 도트 느낌) */
 @keyframes blink {
   0%,
   49% {

@@ -8,14 +8,13 @@ import { useStageCursor } from './useStageCursor'
 
 interface StageSelectProps {
   slots: readonly SlotSummary[]
-  /** 페이지 이동 방법 (테스트에서 교체) */
+  /** 테스트용 교체 지점 */
   navigate?: (url: string) => void
 }
 
 const pad = (n: number) => String(n).padStart(2, '0')
 const goTo = (url: string) => window.location.assign(url)
 
-/** 스테이지 선택 화면: 1P 커서로 고르고 START 로 입장 */
 export function StageSelect({ slots, navigate = goTo }: StageSelectProps) {
   const cursor = useStageCursor({ slots, navigate })
 

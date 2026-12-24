@@ -56,10 +56,9 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.7) 0 14%, transparent 15%), var(--c-red);
+  background: radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--c-text) 70%, transparent) 0 14%, transparent 15%), var(--c-red);
 }
 
-/* 화살표에 손을 올리거나 방향키를 누르면 조이스틱이 그쪽으로 기운다 */
 .stick:has(.prev:is(:hover, :focus-visible)) .joy i,
 .joy[data-tilt='prev'] i {
   transform: rotate(-22deg);

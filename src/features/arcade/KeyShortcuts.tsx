@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { withBase } from '@shared/lib/url'
 
-/** 시작 화면 단축키: Enter → 이동 (화면에는 아무것도 그리지 않음). 링크·버튼에 포커스가 있으면 그 동작에 맡긴다 */
 export function KeyShortcuts({ enter }: { enter: string }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

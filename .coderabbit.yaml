@@ -4,7 +4,6 @@ early_access: false
 tone_instructions: "한국어로 짧게 쓴다. 버그와 접근성 문제를 스타일 지적보다 먼저 쓴다."
 
 reviews:
-  # 1인 학습 저장소 — 사소한 지적을 줄인 기본 강도
   profile: chill
   request_changes_workflow: false
   high_level_summary: true

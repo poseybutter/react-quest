@@ -5,10 +5,6 @@ type StageModules = Record<string, { default: StageModule }>
 
 const ID_PATTERN = /^\d{2}$/
 
-/**
- * 스테이지 모듈 목록을 검증·정렬한다 (순수 함수 — 테스트 대상).
- * 잘못된 스테이지는 조용히 무시하지 않고 즉시 에러를 던진다.
- */
 export function buildRegistry(modules: StageModules): StageModule[] {
   const list = Object.entries(modules).map(([path, mod]) => {
     const stage = mod.default
@@ -29,7 +25,7 @@ export function buildRegistry(modules: StageModules): StageModule[] {
   return list.sort((a, b) => a.meta.id.localeCompare(b.meta.id))
 }
 
-// 폴더 하나 = 스테이지 하나. 폴더를 추가하면 라우터·목록 수정 없이 자동 등록된다.
+// 폴더 추가만으로 자동 등록
 const modules = import.meta.glob<{ default: StageModule }>('./*/index.ts', { eager: true })
 
 export const stages: readonly StageModule[] = buildRegistry(modules)
@@ -39,11 +35,9 @@ export interface StageSlot {
   topic: string
   title: string
   minutes: number
-  /** 구현된 스테이지면 모듈, 아니면 undefined (COMING SOON) */
   stage?: StageModule
 }
 
-/** 로드맵 + 구현 현황 (선택 화면·HUD 용) */
 export function buildSlots(implemented: readonly StageModule[], roadmap: readonly PlannedStage[] = ROADMAP): StageSlot[] {
   const byId = new Map(implemented.map((s) => [s.meta.id, s]))
   const slots: StageSlot[] = roadmap.map((p) => {
@@ -52,7 +46,6 @@ export function buildSlots(implemented: readonly StageModule[], roadmap: readonl
       ? { id: p.id, topic: stage.meta.topic, title: stage.meta.title, minutes: stage.meta.minutes, stage }
       : { ...p }
   })
-  // 로드맵에 없는 스테이지도 누락 없이 뒤에 붙인다
   for (const s of implemented) {
     if (!roadmap.some((p) => p.id === s.meta.id)) {
       slots.push({ id: s.meta.id, topic: s.meta.topic, title: s.meta.title, minutes: s.meta.minutes, stage: s })
@@ -67,7 +60,6 @@ export function findSlot(id: string | undefined): StageSlot | undefined {
   return slots.find((s) => s.id === id)
 }
 
-/** 이전·다음 스테이지 id (선택 화면 순서 기준, 끝이면 undefined) */
 export function neighbors(id: string): { prev?: string; next?: string } {
   const i = slots.findIndex((s) => s.id === id)
   if (i < 0) return {}

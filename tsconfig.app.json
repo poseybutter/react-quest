@@ -12,6 +12,7 @@
     "moduleResolution": "bundler",
     /* 경로 별칭 — astro.config.mjs 의 alias 와 같이 수정 */
     "paths": {
+      "@assets/*": ["./src/assets/*"],
       "@features/*": ["./src/features/*"],
       "@layouts/*": ["./src/layouts/*"],
       "@shared/*": ["./src/shared/*"],

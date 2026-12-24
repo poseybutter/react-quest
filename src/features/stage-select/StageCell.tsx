@@ -10,7 +10,6 @@ interface StageCellProps {
   cursorProps: ReturnType<StageCursor['cellProps']>
 }
 
-/** 선택 칸: 구현된 스테이지는 링크, 준비 중이면 비활성 버튼 */
 export function StageCell({ slot, cursorProps }: StageCellProps) {
   const body = (
     <>

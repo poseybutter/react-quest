@@ -6,15 +6,11 @@ import styles from './StageCabinet.module.css'
 interface StageCabinetProps {
   id: string
   title: string
-  /** 조작부의 조이스틱 */
   stick: ReactNode
-  /** 오락기 위에 서 있는 캐릭터 */
   mascot: SpriteImage
-  /** 화면에 띄울 결과물 */
   children: ReactNode
 }
 
-/** 결과물을 화면에 띄우는 오락기 틀 (정적 — 움직이는 부분은 stick 과 children 으로 받는다) */
 export function StageCabinet({ id, title, stick, mascot, children }: StageCabinetProps) {
   return (
     <div className={styles.room}>

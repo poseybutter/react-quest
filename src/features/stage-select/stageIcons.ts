@@ -1,9 +1,6 @@
 import { renderRows, type Palette, type SpriteImage } from '@shared/lib/pixel'
 
-/**
- * 스테이지 선택 화면 아이콘 (자체 제작 도트, 가로 12칸).
- * 한 글자 = 한 픽셀, '.' 은 투명. tint 는 칸·미리보기 배경색.
- */
+/** 한 글자 = 한 픽셀, '.' = 투명 */
 const PALETTE: Palette = {
   K: '#1a1030',
   W: '#ffffff',
@@ -265,7 +262,6 @@ export const STAGE_ICONS: Readonly<Record<string, IconDef>> = {
   },
 }
 
-/** 아이콘이 없는 스테이지용 물음표 */
 const FALLBACK: IconDef = {
   tint: '#343a6e',
   rows: ['..YYYYYY..', '.YY....YY.', '.YY....YY.', '......YY..', '....YY....', '....YY....', '..........', '....YY....', '....YY....'],

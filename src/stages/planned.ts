@@ -1,9 +1,6 @@
 import type { PlannedStage } from './types'
 
-/**
- * 전체 스테이지 로드맵 (과제 사이트 기준).
- * 스테이지를 구현하면 `src/stages/NN-slug/` 폴더가 이 목록보다 우선한다.
- */
+/** 구현된 스테이지 폴더가 우선 */
 export const ROADMAP: readonly PlannedStage[] = [
   { id: '01', topic: '시작', title: '나의 React 학습 목표 세우기', minutes: 10 },
   { id: '02', topic: '자바스크립트 기본', title: '수강률 계산기 만들기', minutes: 15 },

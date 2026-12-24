@@ -3,12 +3,10 @@ import styles from './arcade.module.css'
 const pad = (n: number) => String(n).padStart(2, '0')
 
 interface HudProps {
-  /** 결과물이 올라온 스테이지 수 */
   cleared: number
   total: number
 }
 
-/** 상단 HUD. 점수·순위 대신 "완료한 스테이지 수"만 보여준다 (비교·경쟁 요소 없음) */
 export function Hud({ cleared, total }: HudProps) {
   return (
     <header className={styles.hud}>

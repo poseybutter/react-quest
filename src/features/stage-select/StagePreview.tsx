@@ -10,7 +10,6 @@ interface StagePreviewProps {
   onStart: (e: MouseEvent) => void
 }
 
-/** 커서가 가리키는 스테이지의 큰 미리보기 + START */
 export function StagePreview({ slot, onStart }: StagePreviewProps) {
   const tint = slot.ready ? getStageIcon(slot.id).tint : undefined
 

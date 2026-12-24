@@ -8,7 +8,6 @@ import BaseLayout from '@layouts/BaseLayout.astro'
 import page from '@layouts/page.module.css'
 import { neighbors, slots } from '@stages/registry'
 
-// 스테이지 하나당 정적 페이지 하나: /stage/01/ … /stage/14/
 export function getStaticPaths() {
   return slots.map(({ id, title }) => {
     const { prev, next } = neighbors(id)

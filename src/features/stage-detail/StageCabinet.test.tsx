@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { act, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { DemoScreen } from './DemoScreen'
 import { demoIds } from './loadDemo'
@@ -46,6 +46,16 @@ describe('Joystick', () => {
     await userEvent.keyboard('{ArrowLeft}')
     expect(tilt(container)).toBe('prev')
     await waitFor(() => expect(tilt(container)).toBeUndefined())
+    expect(navigate).not.toHaveBeenCalled()
+  })
+
+  it('이동 전에 페이지를 떠나면 예약된 이동을 취소한다', async () => {
+    const navigate = vi.fn()
+    const { container } = render(<Joystick next="/stage/02/" navigate={navigate} />)
+    await userEvent.keyboard('{ArrowRight}')
+    act(() => void window.dispatchEvent(new Event('pagehide')))
+    expect(tilt(container)).toBeUndefined()
+    await new Promise((r) => setTimeout(r, 300))
     expect(navigate).not.toHaveBeenCalled()
   })
 

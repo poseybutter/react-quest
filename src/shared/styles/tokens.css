@@ -1,5 +1,4 @@
 :root {
-  /* 색상 */
   --c-bg-0: #01030f;
   --c-bg-1: #070e33;
   --c-bg-2: #101c52;
@@ -27,7 +26,7 @@
   --c-tint: #343a6e;
   --c-band: #6a45c9;
 
-  /* 결과물 화면 (오락기) */
+  /* 결과물 화면 */
   --c-room: #0b1440;
   --c-screen: #0a1a52;
   --c-cab: #2f66d0;
@@ -36,14 +35,12 @@
   --c-red: #e8283c;
   --c-metal: #8d90a8;
 
-  /* 타이포 */
-  /* Press Start 2P 에는 한글이 없어 한글은 둥근모꼴로 이어 받는다 */
+  /* 한글은 둥근모꼴로 대체 */
   --font-pixel: 'Press Start 2P', 'DungGeunMo', monospace;
   --font-body: 'DungGeunMo', 'Courier New', monospace;
   --font-preview: 'A2Z', sans-serif;
   --font-code: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
-  /* 간격 */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -51,6 +48,5 @@
   --space-5: 24px;
   --space-6: 32px;
 
-  /* 레이아웃 */
   --content-w: 960px;
 }

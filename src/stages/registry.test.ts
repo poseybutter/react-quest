@@ -40,7 +40,7 @@ describe('buildSlots', () => {
     ])
     expect(result[0].stage).toBeUndefined()
     expect(result[1].stage?.meta.id).toBe('02')
-    expect(result[1].title).toBe('title-02') // 구현된 모듈의 메타가 우선
+    expect(result[1].title).toBe('title-02')
   })
 
   it('로드맵에 없는 스테이지도 누락하지 않는다', () => {

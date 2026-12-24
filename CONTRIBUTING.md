@@ -75,7 +75,7 @@ AI 작업자는 [`AGENTS.md`](AGENTS.md)의 권한 경계를 함께 적용합니
 
 - 컴포넌트는 `PascalCase.tsx`, 훅은 `use`로 시작하는 `camelCase.ts`, 그 외 모듈은 `camelCase.ts`.
 - 새 컴포넌트의 CSS Module은 컴포넌트와 같은 이름을 씁니다 (`StageCell.tsx` ↔ `StageCell.module.css`).
-- 폴더를 넘는 import는 별칭(`@features` `@layouts` `@shared` `@stages`), 같은 폴더는 `./`를 씁니다.
+- 폴더를 넘는 import는 별칭(`@assets` `@features` `@layouts` `@shared` `@stages`), 같은 폴더는 `./`를 씁니다.
 - 별칭을 추가하면 `astro.config.mjs`와 `tsconfig.app.json`을 함께 고칩니다.
 
 ## 4. 코드 작성 규칙
@@ -98,13 +98,14 @@ AI 작업자는 [`AGENTS.md`](AGENTS.md)의 권한 경계를 함께 적용합니
 ### 스타일
 
 - 색상은 `shared/styles/tokens.css`의 토큰을 씁니다. 도트 그림 데이터, 벽돌 타일 그림, 투명도만 다른 그림자는 예외입니다.
-- 영문 도트 글자는 `--font-pixel`, 본문은 `--font-body`, 결과물 미리보기 안은 `--font-preview`를 씁니다. 터미널 출력은 `--font-body`입니다.
+- 영문 도트 글자는 `--font-pixel`, 본문은 `--font-body`, 결과물 미리보기 안은 `--font-preview`를 씁니다. 도트 느낌이 필요한 터미널(`--font-body`)과 STAGE 02 계산기(`--font-pixel`)는 예외입니다.
 - 도트 그림은 `shared/lib/pixel.ts`의 SVG로 만듭니다. canvas는 쓰지 않습니다.
 - 애니메이션은 `prefers-reduced-motion`에서 꺼져야 합니다.
 
 ### 주석
 
-- 간결한 명사형으로, 코드로 드러나지 않는 "왜"만 적습니다.
+- 꼭 필요한 경우가 아니면 남기지 않습니다. 코드로 드러나는 내용은 적지 않습니다.
+- 필요하면 한 줄, 간결한 명사형으로 적습니다.
 
 ## 5. 테스트와 검증
 

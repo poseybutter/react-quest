@@ -2,22 +2,19 @@ import { useEffect, useRef, useState } from 'react'
 import { withBase } from '@shared/lib/url'
 import styles from './Joystick.module.css'
 
-/** 조이스틱이 기우는 모습을 보여준 뒤 이동하기까지의 시간 */
 const TILT_MS = 180
 
 type Side = 'prev' | 'next'
 
 interface JoystickProps {
-  /** 이전·다음 스테이지 경로 (끝이면 undefined) */
   prev?: string
   next?: string
-  /** 페이지 이동 방법 (테스트에서 교체) */
+  /** 테스트용 교체 지점 */
   navigate?: (url: string) => void
 }
 
 const goTo = (url: string) => window.location.assign(url)
 
-/** 이전·다음 스테이지로 넘기는 조이스틱. 화살표 클릭과 키보드 ←/→ 모두 그쪽으로 기운다 */
 export function Joystick({ prev, next, navigate = goTo }: JoystickProps) {
   const [tilt, setTilt] = useState<Side>()
   const timer = useRef<number | undefined>(undefined)
@@ -26,7 +23,7 @@ export function Joystick({ prev, next, navigate = goTo }: JoystickProps) {
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
-      // 결과물 안의 입력창에서는 방향키를 가로채지 않는다
+      // 결과물 입력창의 방향키 보존
       if ((e.target as Element | null)?.closest?.('input,textarea,select')) return
       e.preventDefault()
       if (timer.current) return
@@ -36,17 +33,21 @@ export function Joystick({ prev, next, navigate = goTo }: JoystickProps) {
       timer.current = window.setTimeout(() => {
         timer.current = undefined
         if (to) navigate(withBase(to))
-        else setTilt(undefined) // 끝이면 기울었다가 제자리로
+        else setTilt(undefined)
       }, TILT_MS)
     }
-    // 뒤로 가기로 돌아왔을 때(bfcache) 기운 채로 남지 않게 한다
-    const reset = () => setTilt(undefined)
+    // 뒤로 가기 복원 시 재이동 방지
+    const reset = () => {
+      window.clearTimeout(timer.current)
+      timer.current = undefined
+      setTilt(undefined)
+    }
 
     window.addEventListener('keydown', onKey)
-    window.addEventListener('pageshow', reset)
+    window.addEventListener('pagehide', reset)
     return () => {
       window.removeEventListener('keydown', onKey)
-      window.removeEventListener('pageshow', reset)
+      window.removeEventListener('pagehide', reset)
       window.clearTimeout(timer.current)
       timer.current = undefined
     }

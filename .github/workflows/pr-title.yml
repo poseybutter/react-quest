@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      # 제목은 env로만 전달 — 스크립트 주입 방지
+      # 스크립트 주입 방지
       - name: 형식 확인
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}

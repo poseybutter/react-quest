@@ -1,4 +1,3 @@
-/* 스테이지 선택 화면 — 홈의 밤하늘 남색·벽돌 보라를 어둡게 쓴 대각선 띠 */
 .screen {
   position: relative;
   isolation: isolate;
@@ -12,7 +11,6 @@
     repeating-linear-gradient(115deg, var(--c-stripe-light) 0 70px, var(--c-stripe-dark) 70px 140px);
 }
 
-/* 주사선 */
 .screen::after {
   content: '';
   position: absolute;
