@@ -31,10 +31,10 @@ reviews:
         강의 과제 풀이다. 풀이 파일은 의도적으로 JS/JSX이므로 TypeScript 전환을 제안하지 않는다.
         과제 범위를 넘는 최적화나 라이브러리 도입을 제안하지 않는다.
         meta.criteria의 기준마다 실제로 그 기준을 검증하는 테스트가 있는지,
-        submission.md의 코드가 같은 폴더의 풀이 파일과 일치하는지 확인한다.
+        implementation.md의 설명과 test-result.md의 결과가 같은 폴더의 풀이 파일과 맞는지 확인한다.
     - path: "src/{features,shared,layouts,pages}/**"
       instructions: |
-        의존 방향은 pages → layouts → features → stages → shared 이다. features끼리는 progress만 참조한다.
+        의존 방향은 pages → layouts → features → stages → shared 이다. features끼리는 참조하지 않는다.
         폴더를 넘는 상대 경로 import, withBase() 없는 내부 링크,
         빌드 단계 렌더링에서 window·localStorage를 직접 읽는 코드를 지적한다.
         키보드 조작, 포커스 표시, aria 속성, prefers-reduced-motion 대응의 회귀를 확인한다.

@@ -60,7 +60,7 @@ AI 작업자는 [`AGENTS.md`](AGENTS.md)의 권한 경계를 함께 적용합니
 `pages → layouts → features → stages → shared` — 왼쪽이 오른쪽만 참조합니다 (건너뛰기 가능).
 
 - `shared`·`stages`·`features`의 역방향 참조는 oxlint가 에러로 잡습니다 (`.oxlintrc.json`, 별칭 import 기준).
-- `features`끼리는 `progress`만 참조합니다. 자동 검사가 없어 리뷰에서 확인합니다.
+- `features`끼리는 참조하지 않습니다. 자동 검사가 없어 리뷰에서 확인합니다.
 
 ### 새 코드 위치
 
@@ -83,9 +83,10 @@ AI 작업자는 [`AGENTS.md`](AGENTS.md)의 권한 경계를 함께 적용합니
 ### 스테이지
 
 - 풀이 파일은 JS/JSX, 사이트 코드는 TS입니다.
-- 화면에 보이는 코드가 실제 실행 코드입니다 (`?raw` import). 설명용 복사본을 만들지 않습니다.
+- 제출하는 코드가 실제 실행 코드입니다. 설명용 복사본을 만들지 않습니다.
 - 풀이 로직은 순수 모듈로 분리합니다 (브라우저 데모·Node CLI·테스트가 같은 모듈 사용).
-- 풀이를 고치면 `submission.md`의 코드도 함께 고칩니다.
+- 스테이지 화면에는 결과물(`Demo.tsx`)만 띄웁니다. 제출용 글은 `implementation.md`(구현 내용)와 `test-result.md`(테스트 결과)에 둡니다.
+- `test-result.md`에는 실제로 실행한 결과만 적고, 풀이를 고치면 다시 실행해 갱신합니다.
 
 ### Astro·React
 
