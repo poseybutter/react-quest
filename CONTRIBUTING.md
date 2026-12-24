@@ -97,7 +97,7 @@ AI 작업자는 [`AGENTS.md`](AGENTS.md)의 권한 경계를 함께 적용합니
 
 ### 스타일
 
-- 색상은 `shared/styles/tokens.css`의 토큰을 씁니다. 도트 그림 데이터, 벽돌 타일 그림, 투명도만 다른 그림자는 예외입니다.
+- 색상은 `shared/styles/tokens.css`의 토큰을 씁니다. 도트 그림 데이터, 벽돌 타일 그림, 투명도만 다른 그림자, 단독으로 실행되는 과제 풀이 파일은 예외입니다.
 - 영문 도트 글자는 `--font-pixel`, 본문은 `--font-body`, 결과물 미리보기 안은 `--font-preview`를 씁니다. 도트 느낌이 필요한 터미널(`--font-body`)과 STAGE 02 계산기(`--font-pixel`)는 예외입니다.
 - 도트 그림은 `shared/lib/pixel.ts`의 SVG로 만듭니다. canvas는 쓰지 않습니다.
 - 애니메이션은 `prefers-reduced-motion`에서 꺼져야 합니다.
