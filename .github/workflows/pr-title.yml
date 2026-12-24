@@ -1,0 +1,27 @@
+name: PR Title
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  title:
+    name: PR 제목 검사
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # 제목은 env로만 전달 — 스크립트 주입 방지
+      - name: 형식 확인
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if ! printf '%s' "$PR_TITLE" | grep -Eq '^(feat|fix|refactor|style|test|docs|ci|chore)(\([a-z0-9-]+\))?: [^ ]'; then
+            echo "::error::PR 제목은 'type: 작업 요약' 형식 (feat, fix, refactor, style, test, docs, ci, chore)"
+            exit 1
+          fi
