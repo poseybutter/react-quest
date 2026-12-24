@@ -2,6 +2,8 @@ import { defineStage } from '../types'
 import calcProgressSrc from './calcProgress.js?raw'
 import cliSrc from './cli.js?raw'
 import implementation from './implementation.md?raw'
+import htmlSrc from './index.html?raw'
+import mainSrc from './main.js?raw'
 import testResult from './test-result.md?raw'
 
 export default defineStage({
@@ -18,6 +20,8 @@ export default defineStage({
   },
   sources: [
     { name: 'calcProgress.js', code: calcProgressSrc, language: 'js' },
+    { name: 'main.js', code: mainSrc, language: 'js' },
+    { name: 'index.html', code: htmlSrc, language: 'html' },
     { name: 'cli.js', code: cliSrc, language: 'js' },
   ],
   answer: { implementation, testResult },
