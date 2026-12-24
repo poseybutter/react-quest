@@ -1,0 +1,82 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "react",
+    "typescript",
+    "oxc"
+  ],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": [
+      "warn",
+      {
+        "allowConstantExport": true
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/shared/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@features/**",
+                  "@layouts/**",
+                  "@stages/**"
+                ],
+                "message": "shared 는 상위 폴더를 참조하지 않는다"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/stages/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@features/**",
+                  "@layouts/**"
+                ],
+                "message": "stages 는 shared 만 참조한다"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/features/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@layouts/**"
+                ],
+                "message": "features 는 layouts 를 참조하지 않는다"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
