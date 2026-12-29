@@ -12,8 +12,8 @@ describe('STAGE 04 · 터미널에서 진도표 출력하기', () => {
   it(stage.meta.criteria[1], async () => {
     expect(pkg.scripts.report).toBe('node src/stages/04-terminal-report/main.js')
 
-    const lines: string[] = []
-    const spy = vi.spyOn(console, 'log').mockImplementation((...args: unknown[]) => {
+    const lines = []
+    const spy = vi.spyOn(console, 'log').mockImplementation((...args) => {
       lines.push(args.join(' '))
     })
     try {

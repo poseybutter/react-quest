@@ -22,7 +22,7 @@ React 실습 풀이 모음 — STAGE 01~14, 아케이드 시작 화면 + 스테�
 |------|------|------|
 | 프레임워크 | Astro 7 | 페이지별 정적 HTML 생성 (멀티페이지) |
 | UI | React 19 (아일랜드) | 선택 화면 · 데모 · 배경 |
-| 언어 | TypeScript (인프라) · JS/JSX (스테이지 풀이) | 풀이 파일은 강의 기준 유지 |
+| 언어 | TypeScript (인프라) · JS/JSX (스테이지) | 스테이지는 강의 기준 유지 |
 | 스타일 | CSS Modules · 디자인 토큰 | 컴포넌트별 스코프 |
 | 폰트 | Press Start 2P · 둥근모꼴+Fixedsys | 셀프 호스팅 |
 | 테스트 | Vitest · Testing Library | 완료 기준 = 테스트 케이스 |

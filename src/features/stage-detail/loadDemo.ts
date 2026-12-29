@@ -1,8 +1,8 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
 
-const loaders = import.meta.glob<{ default: ComponentType }>('../../stages/*/Demo.tsx')
+const loaders = import.meta.glob<{ default: ComponentType }>('../../stages/*/Demo.jsx')
 
-const idOf = (path: string) => /\/(\d{2})-[^/]+\/Demo\.tsx$/.exec(path)?.[1]
+const idOf = (path: string) => /\/(\d{2})-[^/]+\/Demo\.jsx$/.exec(path)?.[1]
 
 export const demos: ReadonlyMap<string, LazyExoticComponent<ComponentType>> = new Map(
   Object.entries(loaders).flatMap(([path, load]) => {

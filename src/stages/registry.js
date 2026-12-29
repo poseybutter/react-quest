@@ -1,11 +1,8 @@
 import { ROADMAP } from './planned'
-import type { PlannedStage, StageModule } from './types'
-
-type StageModules = Record<string, { default: StageModule }>
 
 const ID_PATTERN = /^\d{2}$/
 
-export function buildRegistry(modules: StageModules): StageModule[] {
+export function buildRegistry(modules) {
   const list = Object.entries(modules).map(([path, mod]) => {
     const stage = mod.default
     const where = `[stages] ${path}`
@@ -17,7 +14,7 @@ export function buildRegistry(modules: StageModules): StageModule[] {
     return stage
   })
 
-  const seen = new Set<string>()
+  const seen = new Set()
   for (const stage of list) {
     if (seen.has(stage.meta.id)) throw new Error(`[stages] id 중복: ${stage.meta.id}`)
     seen.add(stage.meta.id)
@@ -26,21 +23,13 @@ export function buildRegistry(modules: StageModules): StageModule[] {
 }
 
 // 폴더 추가만으로 자동 등록
-const modules = import.meta.glob<{ default: StageModule }>('./*/index.ts', { eager: true })
+const modules = import.meta.glob('./*/index.js', { eager: true })
 
-export const stages: readonly StageModule[] = buildRegistry(modules)
+export const stages = buildRegistry(modules)
 
-export interface StageSlot {
-  id: string
-  topic: string
-  title: string
-  minutes: number
-  stage?: StageModule
-}
-
-export function buildSlots(implemented: readonly StageModule[], roadmap: readonly PlannedStage[] = ROADMAP): StageSlot[] {
+export function buildSlots(implemented, roadmap = ROADMAP) {
   const byId = new Map(implemented.map((s) => [s.meta.id, s]))
-  const slots: StageSlot[] = roadmap.map((p) => {
+  const slots = roadmap.map((p) => {
     const stage = byId.get(p.id)
     return stage
       ? { id: p.id, topic: stage.meta.topic, title: stage.meta.title, minutes: stage.meta.minutes, stage }
@@ -54,13 +43,13 @@ export function buildSlots(implemented: readonly StageModule[], roadmap: readonl
   return slots.sort((a, b) => a.id.localeCompare(b.id))
 }
 
-export const slots: readonly StageSlot[] = buildSlots(stages)
+export const slots = buildSlots(stages)
 
-export function findSlot(id: string | undefined): StageSlot | undefined {
+export function findSlot(id) {
   return slots.find((s) => s.id === id)
 }
 
-export function neighbors(id: string): { prev?: string; next?: string } {
+export function neighbors(id) {
   const i = slots.findIndex((s) => s.id === id)
   if (i < 0) return {}
   return { prev: slots[i - 1]?.id, next: slots[i + 1]?.id }

@@ -1,8 +1,8 @@
 import { buildRegistry, buildSlots, neighbors, slots, stages } from './registry'
 import { ROADMAP } from './planned'
-import { defineStage, type StageModule } from './types'
+import { defineStage } from './types'
 
-const make = (id: string, over: Partial<StageModule['meta']> = {}): StageModule =>
+const make = (id, over = {}) =>
   defineStage({
     meta: { id, topic: 't', title: `title-${id}`, minutes: 5, criteria: ['c'], ...over },
     sources: [{ name: 'a.js', code: '', language: 'js' }],
@@ -11,24 +11,24 @@ const make = (id: string, over: Partial<StageModule['meta']> = {}): StageModule 
 
 describe('buildRegistry', () => {
   it('id 순서로 정렬한다', () => {
-    const list = buildRegistry({ './b/index.ts': { default: make('02') }, './a/index.ts': { default: make('01') } })
+    const list = buildRegistry({ './b/index.js': { default: make('02') }, './a/index.js': { default: make('01') } })
     expect(list.map((s) => s.meta.id)).toEqual(['01', '02'])
   })
 
   it('id 중복을 거부한다', () => {
-    expect(() => buildRegistry({ './a/index.ts': { default: make('01') }, './b/index.ts': { default: make('01') } })).toThrow(/중복/)
+    expect(() => buildRegistry({ './a/index.js': { default: make('01') }, './b/index.js': { default: make('01') } })).toThrow(/중복/)
   })
 
   it('두 자리 숫자가 아닌 id 를 거부한다', () => {
-    expect(() => buildRegistry({ './a/index.ts': { default: make('1') } })).toThrow(/두 자리/)
+    expect(() => buildRegistry({ './a/index.js': { default: make('1') } })).toThrow(/두 자리/)
   })
 
   it('완료 기준·풀이 코드·답이 비면 거부한다', () => {
-    expect(() => buildRegistry({ './a/index.ts': { default: make('01', { criteria: [] }) } })).toThrow(/완료 기준/)
+    expect(() => buildRegistry({ './a/index.js': { default: make('01', { criteria: [] }) } })).toThrow(/완료 기준/)
     const noSource = { ...make('01'), sources: [] }
-    expect(() => buildRegistry({ './a/index.ts': { default: noSource } })).toThrow(/풀이 코드/)
+    expect(() => buildRegistry({ './a/index.js': { default: noSource } })).toThrow(/풀이 코드/)
     const noAnswer = { ...make('01'), answer: { implementation: 'x', testResult: ' ' } }
-    expect(() => buildRegistry({ './a/index.ts': { default: noAnswer } })).toThrow(/테스트 결과/)
+    expect(() => buildRegistry({ './a/index.js': { default: noAnswer } })).toThrow(/테스트 결과/)
   })
 })
 
@@ -68,7 +68,7 @@ describe('실제 스테이지 등록 현황', () => {
     }
   })
 
-  it.each(stages.map((s) => [s.meta.id, s] as const))('STAGE %s: 제출 양식 글자 수(핵심 코드 8,000자, 나머지 4,000자) 이내', (_, s) => {
+  it.each(stages.map((s) => [s.meta.id, s]))('STAGE %s: 제출 양식 글자 수(핵심 코드 8,000자, 나머지 4,000자) 이내', (_, s) => {
     expect(s.sources.reduce((n, f) => n + f.code.length, 0)).toBeLessThanOrEqual(8000)
     expect(s.answer.implementation.length + s.answer.testResult.length).toBeLessThanOrEqual(4000)
   })
