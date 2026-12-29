@@ -20,8 +20,8 @@ describe('STAGE 02 · 수강률 계산기 만들기', () => {
 
   it('입력값을 바꾸면 화면의 수강률이 바뀐다', () => {
     const doc = new DOMParser().parseFromString(html, 'text/html')
-    const result = doc.querySelector('#result')!
-    const total = doc.querySelector<HTMLInputElement>('#total')!
+    const result = doc.querySelector('#result')
+    const total = doc.querySelector('#total')
     start(doc)
     expect(result.textContent).toBe('35.7%')
 

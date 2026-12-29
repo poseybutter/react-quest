@@ -29,6 +29,6 @@ export default getViteConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'src/stages/**/*.test.{js,jsx}'],
   },
 })

@@ -3,8 +3,8 @@ import stage from './index'
 
 describe('STAGE 01 · 나의 React 학습 목표 세우기', () => {
   const doc = new DOMParser().parseFromString(html, 'text/html')
-  const items = (id: string) => [...doc.querySelectorAll(`#${id} li`)].map((li) => (li.textContent ?? '').replace(/\s+/g, ' ').trim())
-  const expectWritten = (id: string) => {
+  const items = (id) => [...doc.querySelectorAll(`#${id} li`)].map((li) => (li.textContent ?? '').replace(/\s+/g, ' ').trim())
+  const expectWritten = (id) => {
     expect(items(id)).not.toHaveLength(0)
     expect(items(id)).not.toContain('')
   }
